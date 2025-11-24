@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NIRIX-GHOST MTI v17 ULTIMATE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto Mono', 'Courier New', monospace;
+        }
+        
+        :root {
+            --primary-bg: #0a0a0a;
+            --secondary-bg: #1a1a1a;
+            --accent-purple: #A020F0;
+            --accent-pink: #FF00FF;
+            --accent-blue: #00a8ff;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --success: #00ff00;
+            --warning: #ffcc00;
+            --danger: #ff3333;
+            --glow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+        }
+        
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Particle Network Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(160, 32, 240, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            color: var(--accent-pink);
+            margin-right: 15px;
+            text-shadow: var(--glow);
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(160, 32, 240, 0.5);
+        }
+        
+        .version {
+            font-size: 12px;
+            color: var(--accent-blue);
+            margin-left: 10px;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            background-color: rgba(26, 26, 26, 0.8);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--accent-purple);
+            box-shadow: 0 0 10px rgba(160, 32, 240, 0.3);
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--success);
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+        
+        /* Main Content Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar {
+            background-color: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(160, 32, 240, 0.3);
+            box-shadow: 0 0 15px rgba(160, 32, 240, 0.2);
+        }
+        
+        .nav-title {
+            font-size: 16px;
+            color: var(--accent-pink);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-secondary);
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background-color: rgba(160, 32, 240, 0.2);
+            color: var(--text-primary);
+            border-left: 3px solid var(--accent-pink);
+        }
+        
+        .nav-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Dashboard Panels */
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .panel {
+            background-color: rgba(26, 26, 26, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(160, 32, 240, 0.3);
+            box-shadow: 0 0 15px rgba(160, 32, 240, 0.2);
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(160, 32, 240, 0.3);
+        }
+        
+        .panel-title {
+            font-size: 18px;
+            color: var(--accent-pink);
+            display: flex;
+            align-items: center;
+        }
+        
+        .panel-title i {
+            margin-right: 10px;
+        }
+        
+        .panel-content {
+            height: 100%;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 columns for stats */
+            gap: 15px;
+        }
+        
+        .stat-card {
+            background-color: rgba(10, 10, 10, 0.7);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(160, 32, 240, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--accent-blue);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            margin-top: 20px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: rgba(10, 10, 10, 0.7);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        /* Terminal Output */
+        .terminal {
+            background-color: rgba(10, 10, 10, 0.9);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid rgba(160, 32, 240, 0.3);
+        }
+        
+        .terminal-line {
+            margin-bottom: 5px;
+            color: var(--success);
+        }
+        
+        .terminal-line.error {
+            color: var(--danger);
+        }
+        
+        .terminal-line.warning {
+            color: var(--warning);
+        }
+        
+        .terminal-line.info {
+            color: var(--accent-blue);
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background-color: rgba(160, 32, 240, 0.2);
+            color: var(--text-primary);
+            border: 1px solid var(--accent-purple);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            background-color: rgba(160, 32, 240, 0.4);
+            box-shadow: 0 0 10px rgba(160, 32, 240, 0.5);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-primary {
+            background-color: rgba(160, 32, 240, 0.4);
+            border-color: var(--accent-pink);
+        }
+        
+        .btn-success {
+            background-color: rgba(0, 255, 0, 0.1);
+            border-color: var(--success);
+            color: var(--success);
+        }
+        
+        .btn-danger {
+            background-color: rgba(255, 51, 51, 0.1);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+        
+        /* Control Panel */
+        .control-panel {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap; /* Added for mobile responsiveness */
+        }
+        
+        /* Input Groups */
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 10px;
+            background-color: rgba(10, 10, 10, 0.7);
+            border: 1px solid rgba(160, 32, 240, 0.3);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+        
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+        }
+        
+        .input-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        /* Checker Panel */
+        .checker-panel {
+            display: none;
+            flex-direction: column;
+            grid-column: 2 / -1; 
+        }
+        
+        .checker-panel.active, .dashboard-panel.active {
+            display: flex;
+        }
+        
+        .results-container {
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            background-color: rgba(10, 10, 10, 0.7);
+            border-radius: 6px;
+            padding: 10px;
+            border: 1px solid rgba(160, 32, 240, 0.3);
+            flex-grow: 1;
+            min-height: 150px;
+        }
+        
+        .result-item {
+            padding: 8px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            font-size: 12px;
+            word-wrap: break-word;
+        }
+        
+        .result-item.success {
+            background-color: rgba(0, 255, 0, 0.1);
+            border-left: 3px solid var(--success);
+            color: var(--success);
+        }
+        
+        .result-item.failed {
+            background-color: rgba(255, 51, 51, 0.1);
+            border-left: 3px solid var(--danger);
+            color: var(--danger);
+        }
+        
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--accent-pink);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--accent-blue);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(42px, 9999px, 44px, 0); }
+            5% { clip: rect(12px, 9999px, 59px, 0); }
+            10% { clip: rect(48px, 9999px, 29px, 0); }
+            15% { clip: rect(42px, 9999px, 73px, 0); }
+            20% { clip: rect(63px, 9999px, 27px, 0); }
+            25% { clip: rect(34px, 9999px, 55px, 0); }
+            30% { clip: rect(86px, 9999px, 73px, 0); }
+            35% { clip: rect(20px, 9999px, 20px, 0); }
+            40% { clip: rect(26px, 9999px, 60px, 0); }
+            45% { clip: rect(25px, 9999px, 66px, 0); }
+            50% { clip: rect(57px, 9999px, 98px, 0); }
+            55% { clip: rect(5px, 9999px, 46px, 0); }
+            60% { clip: rect(82px, 9999px, 31px, 0); }
+            65% { clip: rect(54px, 9999px, 27px, 0); }
+            70% { clip: rect(28px, 9999px, 99px, 0); }
+            75% { clip: rect(45px, 9999px, 69px, 0); }
+            80% { clip: rect(23px, 9999px, 85px, 0); }
+            85% { clip: rect(54px, 9999px, 84px, 0); }
+            90% { clip: rect(45px, 9999px, 47px, 0); }
+            95% { clip: rect(37px, 9999px, 20px, 0); }
+            100% { clip: rect(4px, 9999px, 91px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            5% { clip: rect(52px, 9999px, 74px, 0); }
+            10% { clip: rect(79px, 9999px, 85px, 0); }
+            15% { clip: rect(75px, 9999px, 5px, 0); }
+            20% { clip: rect(67px, 9999px, 61px, 0); }
+            25% { clip: rect(14px, 9999px, 79px, 0); }
+            30% { clip: rect(1px, 9999px, 66px, 0); }
+            35% { clip: rect(86px, 9999px, 30px, 0); }
+            40% { clip: rect(23px, 9999px, 98px, 0); }
+            45% { clip: rect(85px, 9999px, 72px, 0); }
+            50% { clip: rect(71px, 9999px, 75px, 0); }
+            55% { clip: rect(2px, 9999px, 48px, 0); }
+            60% { clip: rect(30px, 9999px, 16px, 0); }
+            65% { clip: rect(59px, 9999px, 50px, 0); }
+            70% { clip: rect(41px, 9999px, 62px, 0); }
+            75% { clip: rect(2px, 9999px, 82px, 0); }
+            80% { clip: rect(47px, 9999px, 73px, 0); }
+            85% { clip: rect(3px, 9999px, 27px, 0); }
+            90% { clip: rect(26px, 9999px, 55px, 0); }
+            95% { clip: rect(42px, 9999px, 97px, 0); }
+            100% { clip: rect(38px, 9999px, 49px, 0); }
+        }
+        
+        /* --- RESPONSIVE MEDIA QUERIES (Updated for Mobile App View) --- */
+        
+        /* Applies to screens <= 1024px (Tablets in landscape and smaller) */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr; /* Switch to single column layout */
+            }
+            
+            .dashboard-content > .panel {
+                grid-column: 1 / -1 !important; /* Full width for content panels */
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 stats per row */
+            }
+            
+            .sidebar {
+                width: 100%; /* Sidebar takes full width at the top */
+                order: -1; /* Move sidebar above content */
+            }
+        }
+        
+        /* Applies to screens <= 768px (Standard Tablets and smaller phones) */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .status-indicator {
+                margin-top: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr; /* 1 stat card per row */
+            }
+            
+            .control-panel {
+                flex-direction: column; /* Stack buttons vertically */
+                gap: 5px;
+            }
+            
+            .btn {
+                width: 100%; /* Make buttons full width */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-ghost"></i>
+                </div>
+                <div>
+                    <h1 class="logo-text glitch" data-text="NIRIX-GHOST">NIRIX-GHOST</h1>
+                    <div class="version">MTI v17 ULTIMATE</div>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>SYSTEM STATUS: OPERATIONAL</span>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="nav-title">Core Services</div>
+                <div class="nav-item active" data-panel="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-panel="cpanel">
+                    <i class="fas fa-server"></i>
+                    <span>cPanel/WHM/Webmail</span>
+                </div>
+                <div class="nav-item" data-panel="ftp">
+                    <i class="fas fa-network-wired"></i>
+                    <span>FTP/SSH/RDP</span>
+                </div>
+                <div class="nav-item" data-panel="reverseip">
+                    <i class="fas fa-globe"></i>
+                    <span>Reverse IP</span>
+                </div>
+                <div class="nav-item" data-panel="scanner">
+                    <i class="fas fa-search"></i>
+                    <span>Scanner/Finder</span>
+                </div>
+                <div class="nav-item" data-panel="webshell">
+                    <i class="fas fa-code-branch"></i>
+                    <span>Webshell Uploader</span>
+                </div>
+
+                <div class="nav-title" style="margin-top: 30px;">Configuration (Simulated)</div>
+                <div class="nav-item" data-panel="proxy">
+                    <i class="fas fa-random"></i>
+                    <span>Proxy Management</span>
+                </div>
+                <div class="nav-item" data-panel="shell">
+                    <i class="fas fa-code"></i>
+                    <span>Shell Configuration</span>
+                </div>
+                <div class="nav-item" data-panel="workers">
+                    <i class="fas fa-users-cog"></i>
+                    <span>Worker Management</span>
+                </div>
+                
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="panel dashboard-panel active">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <i class="fas fa-chart-bar"></i>
+                            System Status
+                        </h2>
+                    </div>
+                    <div class="panel-content">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value" id="cpmValue">0</div>
+                                <div class="stat-label">Checks/Min</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="activeWorkers">0</div>
+                                <div class="stat-label">Active Workers</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="successRate">0%</div>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="totalHits">0</div>
+                                <div class="stat-label">Total Hits</div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Current Task Progress</span>
+                                <span id="progressPercent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel checker-panel" id="cpanel-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <i class="fas fa-server"></i>
+                            cPanel/WHM/Webmail Checker
+                        </h2>
+                    </div>
+                    <div class="panel-content">
+                        <div class="input-group">
+                            <label for="cpanel-combos">Combo List (host:port:user:pass)</label>
+                            <textarea id="cpanel-combos" placeholder="example.com:2083:admin:password&#10;192.168.1.1:2083:root:123456"></textarea>
+                        </div>
+                        
+                        <div class="control-panel">
+                            <button class="btn btn-success" id="start-cpanel">
+                                <i class="fas fa-play"></i>
+                                Start Check
+                            </button>
+                            <button class="btn btn-danger" id="stop-cpanel" disabled>
+                                <i class="fas fa-stop"></i>
+                                Stop
+                            </button>
+                            <button class="btn" id="clear-cpanel">
+                                <i class="fas fa-trash"></i>
+                                Clear Input & Results
+                            </button>
+                        </div>
+                        
+                        <div class="results-container" id="cpanel-results">
+                            </div>
+                    </div>
+                </div>
+                
+                <div class="panel checker-panel" id="ftp-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <i class="fas fa-network-wired"></i>
+                            FTP/SSH/RDP Checker
+                        </h2>
+                    </div>
+                    <div class="panel-content">
+                        <div class="input-group">
+                            <label for="ftp-combos">Combo List (host:port:user:pass)</label>
+                            <textarea id="ftp-combos" placeholder="ftp.example.com:21:admin:password&#10;192.168.1.1:22:root:123456"></textarea>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="protocol-select">Protocol</label>
+                            <select id="protocol-select">
+                                <option value="ftp">FTP</option>
+                                <option value="ssh">SSH</option>
+                                <option value="rdp">RDP</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-panel">
+                            <button class="btn btn-success" id="start-ftp">
+                                <i class="fas fa-play"></i>
+                                Start Check
+                            </button>
+                            <button class="btn btn-danger" id="stop-ftp" disabled>
+                                <i class="fas fa-stop"></i>
+                                Stop
+                            </button>
+                            <button class="btn" id="clear-ftp">
+                                <i class="fas fa-trash"></i>
+                                Clear Input & Results
+                            </button>
+                        </div>
+                        
+                        <div class="results-container" id="ftp-results">
+                            </div>
+                    </div>
+                </div>
+                
+                <div class="panel checker-panel" id="reverseip-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <i class="fas fa-globe"></i>
+                            Reverse IP Lookup
+                        </h2>
+                    </div>
+                    <div class="panel-content">
+                        <div class="input-group">
+                            <label for="reverseip-ips">IP Address List</label>
+                            <textarea id="reverseip-ips" placeholder="192.168.1.1&#10;8.8.8.8&#10;1.1.1.1"></textarea>
+                        </div>
+                        
+                        <div class="control-panel">
+                            <button class="btn btn-success" id="start-reverseip">
+                                <i class="fas fa-play"></i>
+                                Start Lookup
+                            </button>
+                            <button class="btn btn-danger" id="stop-reverseip" disabled>
+                                <i class="fas fa-stop"></i>
+                                Stop
+                            </button>
+                            <button class="btn" id="clear-reverseip">
+                                <i class="fas fa-trash"></i>
+                                Clear Input & Results
+                            </button>
+                        </div>
+                        
+                        <div class="results-container" id="reverseip-results">
+                            </div>
+                    </div>
+                </div>
+                
+                <div class="panel checker-panel" id="scanner-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <i class="fas fa-search"></i>
+                            URL Scanner & Finder
+                        </h2>
+                    </div>
+                    <div class="panel-content">
+                        <div class="input-group">
+                            <label for="scanner-urls">Target URL List</label>
+                            <textarea id="scanner-urls" placeholder="http://target1.com&#10;http://target2.org"></textarea>
+                        </div>
+                        
+                        <div class="control-panel">
+                            <button class="btn btn-success" id="start-scanner">
+                                <i class="fas fa-play"></i>
+                                START URL SCAN
+                            </button>
+                            <button class="btn btn-danger" id="stop-scanner" disabled>
+                                <i class="fas fa-stop"></i>
+                                Stop Scan
+                            </button>
+                            <button class="btn" id="clear-scanner">
+                                <i class="fas fa-trash"></i>
+                                Clear Input & Results
+                            </button>
+                        </div>
+                        
+                        <div class="results-container" id="scanner-results">
+                            </div>
+                    </div>
+                </div>
+                
+                <div class="panel checker-panel" id="webshell-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <i class="fas fa-code-branch"></i>
+                            Webshell Uploader & Tester
+                        </h2>
+                    </div>
+                    <div class="panel-content">
+                        <div class="input-group">
+                            <label for="webshell-target-urls">Target URLs for Injection</label>
+                            <textarea id="webshell-target-urls" placeholder="http://target.com/upload.php&#10;http://target2.org/editor/index.php"></textarea>
+                        </div>
+                         <div class="input-group">
+                            <label for="webshell-payload">Webshell Payload(s) (e.g., b374k.php, alfanew.php) - Comma separated</label>
+                            <input type="text" id="webshell-payload" value="b374k.php, WSO.php, dz.php" placeholder="b374k.php, alfanew.php, WSO.php">
+                            <button class="btn btn-primary" onclick="addTerminalLine('Webshell payload list loaded and ready for injection (Simulated).', 'info')" style="margin-top: 5px;">
+                                <i class="fas fa-upload"></i> Load Webshell Payload(s)
+                            </button>
+                        </div>
+                        
+                        <div class="control-panel">
+                            <button class="btn btn-success" id="start-webshell">
+                                <i class="fas fa-play"></i>
+                                Inject & Test All Paths
+                            </button>
+                            <button class="btn btn-danger" id="stop-webshell" disabled>
+                                <i class="fas fa-stop"></i>
+                                Stop Test
+                            </button>
+                             <button class="btn" id="clear-webshell">
+                                <i class="fas fa-trash"></i>
+                                Clear Input & Results
+                            </button>
+                        </div>
+                        
+                        <div class="results-container" id="webshell-results">
+                            </div>
+                    </div>
+                </div>
+
+                <div class="panel checker-panel" id="proxy-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"><i class="fas fa-random"></i> Proxy Management (Simulated)</h2>
+                    </div>
+                    <div class="panel-content">
+                        <p>Configure and validate proxy chains here. (Simulasi)</p>
+                        <button class="btn btn-primary" onclick="addTerminalLine('Proxy validation initiated (Simulated).', 'info')">Start Proxy Check</button>
+                    </div>
+                </div>
+                 <div class="panel checker-panel" id="shell-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"><i class="fas fa-code"></i> Shell Configuration (Simulated)</h2>
+                    </div>
+                    <div class="panel-content">
+                        <p>Adjust default shell payload settings and paths. (Simulasi)</p>
+                        <button class="btn btn-primary" onclick="addTerminalLine('Shell Configuration saved (Simulated).', 'info')">Save Config</button>
+                    </div>
+                </div>
+                 <div class="panel checker-panel" id="workers-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"><i class="fas fa-users-cog"></i> Worker Management (Simulated)</h2>
+                    </div>
+                    <div class="panel-content">
+                        <p>Control the number of active worker threads. (Simulasi)</p>
+                        <button class="btn btn-primary" onclick="addTerminalLine('Workers scaled up to 40 threads (Simulated).', 'info')">Scale Up</button>
+                    </div>
+                </div>
+                
+                <div class="panel" style="grid-column: 1 / -1;">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <i class="fas fa-terminal"></i>
+                            System Log
+                        </h2>
+                        <div class="control-panel">
+                            <button class="btn" id="clear-terminal">
+                                <i class="fas fa-trash"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-content">
+                        <div class="terminal" id="terminal-output">
+                            <div class="terminal-line">[SYSTEM] NIRIX-GHOST MTI v17 initialized</div>
+                            <div class="terminal-line">[SYSTEM] Ready to perform security checks</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Application State
+        const state = {
+            activeCheckers: {},
+            stats: {
+                cpm: 0,
+                activeWorkers: 0,
+                successRate: 0,
+                totalHits: 0,
+                totalChecks: 0,
+                successfulChecks: 0
+            },
+            currentProgress: 0,
+            isChecking: false
+        };
+
+        // VULNERABLE PATHS (The extensive list provided by the user)
+        const vulnerablePaths = [
+            '/wp-content/plugins/core/include.php','/ws.php','/404.php','/wp.php','/wp-head.php','/wp-includes/wp-class.php','/wp-content/themes/twenty/twenty.php','/wp-content/plugins/press/wp-class.php','/fm1.php','/alfadheat.php','/M1.php','/admin.php','/wp-admin/images/admin.php','/alfanew.php7','/.well-known/wso112233.php','/about.php','/wp-content/shell20211028.php','/repeater.php','/wp-content/themes/finley/min.php','/wso112233.php','/dropdown.php','/wp-admin/dropdown.php','/shell20211028.php','/wp-content/plugins/Cache/Cache.php','/wp-includes/IXR/themes.php','/.well-known/pki-validation/about.php','/wp-header.php','/alfanew.php','/wp-includes/ID3/about.php','/wp-2019.php','/autoload_classmap.php','/wp-includes/ID3/wp-login.php','/wp-includes/SimplePie/plugins.php','/wp-content/plugins/alfa-rex.php','/wp-content/plugins/about.php','/wp-content/themes/about.php','/wp-content/uploads/','/wp-includes/','/wp-includes/css/','/wp-includes/ID3/','/wp-includes/IXR/','/wp-includes/Requests/','/wp-includes/SimplePie/','/wp-includes/Text/','/wp-content/mu-plugins-old/','/wp-content/themes/classic/inc/','/wp-content/plugins/ninja-forms/','/wp-content/mu-plugins/','/wp-includes/Text/Diff/Renderer/','/wp-includes/blocks/','/wp-includes/certificates/','/wp-includes/customize/','/wp-includes/fonts/','/wp-includes/images/','/.well-known/','/ALFA_DATA/','/.well-knownold/','/.well-known/acme-challenge/','/.well-known/','/cgi-bin/','/ALFA_DATA/','/.well-knownold/','/.well-known/acme-challenge/','/.well-known/','/uploads/','/upload/','/admin/uploads/','/Admin/uploads/','/admin/','/images/','/assets/','/vendor/phpunit/phpunit/src/Util/PHP/','/upload/image/','/assets/images/','/Public/','/vendor/','/local/','/modules/','/Site/','/system/','/template/','/shop/','/files/','/admin/editor/','/include/','/Assets/','/images/stories/','/plugins/','/php/','/wp-includes/assets/','/wp-includes/Text/Diff/Engine/','/wp-includes/block-patterns/','/wp-includes/Text/Diff/','/wp-includes/block-supports/','/wp-includes/blocks/','/wp-includes/certificates/','/wp-includes/SimplePie/Cache/','/wp-includes/SimplePie/Content/Type/','/wp-includes/css/','/wp-includes/SimplePie/Content/','/wp-includes/rest-api/endpoints/','/wp-includes/rest-api/fields/','/wp-includes/Requests/Cookie/','/wp-includes/Requests/Proxy/','/wp-includes/Requests/Response/','/wp-includes/Requests/Transport/','/wp-includes/Requests/Utility/','/wp-includes/js/codemirror/','/wp-includes/Requests/Exception/HTTP/','/wp-includes/js/crop/','/wp-includes/images/crystal/','/wp-includes/images/media/','/wp-includes/images/smilies/','/wp-includes/images/wlw/','/wp-includes/rest-api/search/','/wp-includes/Requests/Exception/','/wp-includes/Requests/Auth/','/wp-includes/sodium_compat/src/','/wp-includes/sitemaps/providers/','/wp-includes/Text/Diff/Engine/Engine/','/wp-includes/customize/','/wp-includes/fonts/','/wp-includes/html-api/','/wp-includes/ID3/','/wp-includes/images/','/wp-includes/IXR/','/wp-includes/js/','/wp-includes/php-compat/','/wp-includes/PHPMailer/','/wp-includes/pomo/','/wp-includes/random_compat/','/wp-includes/Requests/','/wp-includes/rest-api/','/wp-includes/SimplePie/','/wp-includes/sitemaps/','/wp-includes/sodium_compat/','/wp-includes/style-engine/','/wp-includes/Text/','/wp-includes/theme-compat/','/wp-includes/widgets/','/wp-admin/css/colors/ectoplasm/','/wp-admin/css/colors/','/admin/images/slider/','/admin/fckeditor/editor/filemanager/','/sites/default/files/','/admin/controller/extension/extension/','/modules/mod_simplefileuploadv1.3/elements/','/components/','/admin/uploads/images/','/wp-includes/js/','/wp-includes/pomo/','/wp-includes/rest-api/','/wp-includes/widgets/','/wp-admin/css/','/wp-admin/images/','/wp-admin/maint/','/wp-admin/meta/','/wp-admin/network/','/wp-admin/user/','/wp-content/','/wp-content/plugins/','/wp-content/themes/','/wp-admin/includes/','/wp-admin/','/wp-content/upgrade/','WSO.php','dz.php','w.php','images/stories/w.php','w.php','shell.php','cpanel.php','cpn.php','sql.php','mysql.php','config.php','configuration.php','madspot.php','Cgishell.pl','killer.php','changeall.php','2.php','Sh3ll.php','dz0.php','dam.php','user.php','dom.php','whmcs.php','r00t.php','1.php','a.php','r0k.php','abc.php','egy.php','syrian_shell.php','xxx.php','settings.php','tmp.php','cyber.php','c99.php','r57.php','404.php','gaza.php','1.php','d4rk.php','index1.php','nkr.php','xd.php','M4r0c.php','Dz.php','sniper.php','ksa.php','v4team.php','offline.php','priv8.php','911.php','madspotshell.php','c100.php','sym.php','cp.php','tmp/cpn.php','tmp/w.php','tmp/r57.php','tmp/king.php','tmp/sok.php','tmp/ss.php','tmp/as.php','tmp/dz.php','tmp/r1z.php','tmp/whmcs.php','tmp/root.php','tmp/r00t.php','templates/beez/index.php','templates/beez/beez.php','templates/rhuk_milkyway/index.php','tmp/uploads.php','tmp/upload.php','tmp/sa.php','sa.php','readme.php','tmp/readme.php','wp.zip','wp-content/plugins/disqus-comment-system/disqus.php','d0mains.php','wp-content/plugins/akismet/akismet.php','madspotshell.php','info.php','egyshell.php','Sym.php','c22.php','c100.php','configuration.php','g.php','wp-content/plugins/google-sitemap-generator/sitemap-core.php#','wp-content/plugins/akismet/widget.php#','xx.pl','ls.php','Cpanel.php','k.php','zone-h.php','tmp/user.php','tmp/Sym.php','cp.php','tmp/madspotshell.php','tmp/root.php','tmp/whmcs.php','tmp/index.php','tmp/2.php','tmp/dz.php','tmp/cpn.php','tmp/changeall.php','tmp/Cgishell.pl','tmp/sql.php','0day.php','tmp/admin.php','cliente/downloads/h4xor.php','whmcs/downloads/dz.php','L3b.php','d.php','tmp/d.php','tmp/L3b.php','wp-content/plugins/akismet/admin.php','templates/rhuk_milkyway/index.php','templates/beez/index.php','sado.php','admin1.php','upload.php','up.php','vb.zip','vb.rar','admin2.asp','uploads.php','sa.php','sysadmins/','admin1/','sniper.php','administration/Sym.php','images/Sym.php','/r57.php','/wp-content/plugins/disqus-comment-system/disqus.php','gzaa_spysl','sql-new.php','/shell.php','/sa.php','/admin.php','/sa2.php','/2.php','/gaza.php','/up.php','/upload.php','/uploads.php','/templates/beez/index.php','shell.php','/amad.php','/t00.php','/dz.php','/site.rar','/Black.php','/site.tar.gz','/home.zip','/home.rar','/home.tar','/home.tar.gz','/forum.zip','/forum.rar','/forum.tar','/forum.tar.gz','/test.txt','/ftp.txt','/user.txt','/site.txt','/error_log','/error','/cpanel','/awstats','/site.sql','/vb.sql','/forum.sql','r00t-s3c.php','c.php','/backup.sql','/back.sql','/data.sql','wp.rar/','wp-content/plugins/disqus-comment-system/disqus.php','asp.aspx','/templates/beez/index.php','tmp/vaga.php','tmp/killer.php','whmcs.php','abuhlail.php','tmp/killer.php','tmp/domaine.pl','tmp/domaine.php','useradmin/','tmp/d0maine.php','d0maine.php','tmp/sql.php','X.php','123.php','m.php','b.php','up.php','tmp/dz1.php','dz1.php','forum.zip','Symlink.php','Symlink.pl','forum.rar','joomla.zip','joomla.rar','wp.php','buck.sql','sysadmin.php','images/c99.php', 'xd.php', 'c100.php','spy.aspx','xd.php','tmp/xd.php','sym/root/home/','billing/killer.php','tmp/upload.php','tmp/admin.php','Server.php','tmp/uploads.php','tmp/up.php','Server/','wp-admin/c99.php','tmp/priv8.php','priv8.php','cgi.pl/','tmp/cgi.pl','downloads/dom.php','templates/ja-helio-farsi/index.php','webadmin.html','admins.php','/wp-content/plugins/count-per-day/js/yc/d00.php','bluff.php','king.jeen','admins/','admins.asp','admins.php','wp.zip','/wp-content/plugins/disqus-comment-system/WSO.php'
+        ];
+
+        // DOM Elements
+        const terminal = document.getElementById('terminal-output');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        
+        // Stats Elements
+        const cpmValue = document.getElementById('cpmValue');
+        const activeWorkersEl = document.getElementById('activeWorkers');
+        const successRateEl = document.getElementById('successRate');
+        const totalHitsEl = document.getElementById('totalHits');
+
+        // Initialize particle network background
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 80,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: ['#A020F0', '#FF00FF', '#00a8ff']
+                },
+                shape: {
+                    type: 'circle'
+                },
+                opacity: {
+                    value: 0.5,
+                    random: true
+                },
+                size: {
+                    value: 3,
+                    random: true
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#A020F0',
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: true,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: 'grab'
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: 'push'
+                    }
+                }
+            },
+            retina_detect: true
+        });
+
+        // Utility Functions
+        function addTerminalLine(message, type = 'info') {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            const newLine = document.createElement('div');
+            newLine.className = `terminal-line ${type}`;
+            newLine.textContent = `[${timeString}] ${message}`;
+            
+            terminal.appendChild(newLine);
+            terminal.scrollTop = terminal.scrollHeight;
+            
+            // Limit to 50 lines
+            if (terminal.children.length > 50) {
+                terminal.removeChild(terminal.children[0]);
+            }
+        }
+
+        function updateStats() {
+            cpmValue.textContent = state.stats.cpm;
+            activeWorkersEl.textContent = state.stats.activeWorkers;
+            successRateEl.textContent = state.stats.successRate + '%';
+            totalHitsEl.textContent = state.stats.totalHits;
+        }
+
+        function updateProgress(percent) {
+            state.currentProgress = percent;
+            progressFill.style.width = `${percent}%`;
+            progressPercent.textContent = `${percent}%`;
+        }
+        
+        // General Checker Logic
+        async function runChecker(type, combos, options = {}) {
+            const checkerId = type + Date.now();
+            state.activeCheckers[checkerId] = true;
+            state.stats.activeWorkers++;
+            state.isChecking = true;
+            
+            const resultsContainer = document.getElementById(`${type}-results`);
+            const startBtn = document.getElementById(`start-${type}`);
+            const stopBtn = document.getElementById(`stop-${type}`);
+            const inputArea = document.getElementById(`${type}-combos`) || document.getElementById(`${type}-ips`) || document.getElementById(`${type}-urls`) || document.getElementById(`${type}-target-urls`);
+            
+            // Disable Start and Input
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            if (inputArea) inputArea.disabled = true;
+            
+            const comboList = combos.split('\n').filter(combo => combo.trim());
+            const total = comboList.length;
+            
+            addTerminalLine(`Starting ${type} checker with ${total} items`, 'info');
+            
+            for (let i = 0; i < total; i++) {
+                if (!state.activeCheckers[checkerId]) {
+                    addTerminalLine(`Checker ${type} stopped manually.`, 'warning');
+                    break;
+                }
+                
+                const combo = comboList[i].trim();
+                if (!combo) continue;
+                
+                let result;
+                try {
+                    // Check type and call respective simulation function
+                    switch (type) {
+                        case 'cpanel':
+                            result = await simulateCPanelCheck(combo);
+                            break;
+                        case 'ftp':
+                            result = await simulateFTPCheck(combo, options.protocol || 'ftp');
+                            break;
+                        case 'reverseip':
+                            result = await simulateReverseIPLookup(combo);
+                            break;
+                        case 'scanner':
+                            result = await simulateScannerCheck(combo); 
+                            break;
+                        case 'webshell':
+                            // NEW: Pass all payloads to the webshell simulation
+                            result = await simulateWebshellInjection(combo, options.payloads); 
+                            break;
+                    }
+                    
+                    // Update results display
+                    const resultItem = document.createElement('div');
+                    resultItem.className = `result-item ${result.success ? 'success' : 'failed'}`;
+                    
+                    if (type === 'reverseip' && result.success) {
+                        resultItem.textContent = `${result.ip}: ${result.message}`;
+                    } else if (type === 'webshell' && result.success) {
+                        // Display detailed success message for webshell
+                        resultItem.textContent = `[SUCCESS] ${result.url}: Shell ${result.payload} deployed via ${result.path}`;
+                    } else {
+                        resultItem.textContent = result.message;
+                    }
+
+                    resultsContainer.prepend(resultItem); 
+                    resultsContainer.scrollTop = 0; 
+                    
+                    // Update terminal
+                    addTerminalLine(result.message, result.success ? 'info' : 'warning');
+                    
+                } catch (error) {
+                    addTerminalLine(`Error checking ${combo}: ${error.message}`, 'error');
+                }
+                
+                // Update progress
+                const progress = Math.min(100, Math.round(((i + 1) / total) * 100));
+                updateProgress(progress);
+                
+                // Update CPM (simulated)
+                state.stats.cpm = Math.floor(Math.random() * 100) + 50;
+                
+                // Update success rate
+                if (state.stats.totalChecks > 0) {
+                    state.stats.successRate = Math.round((state.stats.successfulChecks / state.stats.totalChecks) * 100);
+                }
+                
+                updateStats();
+            }
+            
+            // Final Cleanup
+            delete state.activeCheckers[checkerId];
+            state.stats.activeWorkers--;
+            state.isChecking = Object.keys(state.activeCheckers).length > 0;
+            
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            if (inputArea) inputArea.disabled = false;
+
+            addTerminalLine(`${type} checker completed`, 'info');
+            updateProgress(0);
+        }
+
+        function stopChecker(type) {
+            const checkerKeys = Object.keys(state.activeCheckers).filter(key => key.startsWith(type));
+            checkerKeys.forEach(key => {
+                state.activeCheckers[key] = false;
+            });
+        }
+
+        function clearResults(type) {
+            const resultsContainer = document.getElementById(`${type}-results`);
+            const inputArea = document.getElementById(`${type}-combos`) || document.getElementById(`${type}-ips`) || document.getElementById(`${type}-urls`) || document.getElementById(`${type}-target-urls`);
+            
+            resultsContainer.innerHTML = '';
+            if (inputArea) inputArea.value = '';
+
+            addTerminalLine(`Cleared ${type} input and results`, 'info');
+        }
+
+        // --- SIMULATION FUNCTIONS ---
+
+        function simulateCPanelCheck(combo) {
+            return new Promise((resolve) => {
+                const [host, port, user, pass] = combo.split(':');
+                const success = Math.random() > 0.7; 
+                setTimeout(() => {
+                    if (success) {
+                        state.stats.totalHits++;
+                        state.stats.successfulChecks++;
+                        resolve({ success: true, combo, message: `Valid CPanel: ${user}:${pass}@${host}:${port}` });
+                    } else {
+                        resolve({ success: false, combo, message: `Invalid CPanel: ${user}:${pass}@${host}:${port}` });
+                    }
+                    state.stats.totalChecks++;
+                }, 1000 + Math.random() * 2000); 
+            });
+        }
+
+        function simulateFTPCheck(combo, protocol) {
+            return new Promise((resolve) => {
+                const parts = combo.split(':');
+                if (parts.length < 4) {
+                    resolve({ success: false, combo, message: `Format error: ${combo}` });
+                    return;
+                }
+                const [host, port, user, pass] = parts;
+                const success = Math.random() > 0.8; 
+                setTimeout(() => {
+                    if (success) {
+                        state.stats.totalHits++;
+                        state.stats.successfulChecks++;
+                        resolve({ success: true, combo, message: `${protocol.toUpperCase()} access granted: ${user}@${host}:${port}` });
+                    } else {
+                        resolve({ success: false, combo, message: `${protocol.toUpperCase()} access denied: ${user}@${host}:${port}` });
+                    }
+                    state.stats.totalChecks++;
+                }, 800 + Math.random() * 1500); 
+            });
+        }
+
+        function simulateReverseIPLookup(ip) {
+            return new Promise((resolve) => {
+                const success = Math.random() > 0.3; 
+                const domains = success ? ['target-site-a.com', 'client-server.org', 'backup-node.net'].slice(0, Math.floor(Math.random() * 3) + 1) : [];
+                
+                setTimeout(() => {
+                    if (success) {
+                        state.stats.totalHits += domains.length;
+                        state.stats.successfulChecks++;
+                        resolve({ success: true, ip, domains, message: `Found ${domains.length} domains for ${ip}: ${domains.join(', ')}` });
+                    } else {
+                        resolve({ success: false, ip, message: `No domains found for ${ip}` });
+                    }
+                    state.stats.totalChecks++;
+                }, 500 + Math.random() * 1000); 
+            });
+        }
+
+        // Feature 1: URL Scanner
+        function simulateScannerCheck(url) {
+            return new Promise((resolve) => {
+                const randomPath = vulnerablePaths[Math.floor(Math.random() * vulnerablePaths.length)];
+                const isFound = Math.random() < 0.10; 
+
+                setTimeout(() => {
+                    if (isFound) {
+                        state.stats.totalHits++;
+                        state.stats.successfulChecks++;
+                        resolve({ success: true, url, message: `[VULN FOUND] Target: ${url}. Path: ${randomPath}` });
+                    } else {
+                        resolve({ success: false, url, message: `[SAFE] Target: ${url}. Checked ${Math.floor(Math.random() * 50)} paths. All safe.` });
+                    }
+                    state.stats.totalChecks++;
+                }, 1500 + Math.random() * 1000); 
+            });
+        }
+        
+        // Feature 2: Webshell Injection (Multi-Payload and Full Path Scan)
+        async function simulateWebshellInjection(url, payloads) {
+            const payloadArray = payloads.split(',').map(p => p.trim()).filter(p => p);
+            
+            // Loop through all payloads and all paths for a given URL
+            for (const payload of payloadArray) {
+                for (const path of vulnerablePaths) {
+                    if (!state.isChecking) {
+                        return { success: false, url, message: `Webshell test manually stopped.`, payload: payload, path: path };
+                    }
+                    
+                    const isSuccess = Math.random() < 0.005; // 0.5% low chance of success
+                    
+                    if (isSuccess) {
+                        state.stats.totalHits++;
+                        state.stats.successfulChecks++;
+                        
+                        // We resolve immediately upon first success
+                        return { success: true, url, message: `Injection Success!`, payload: payload, path: path };
+                    }
+                    
+                    // Log the attempt (Warning for general checks)
+                    addTerminalLine(`[Attempt] Target ${url} with ${payload} on path: ${path}`, 'warning');
+                    
+                    state.stats.totalChecks++;
+                    
+                    // Slow down the loop slightly for visualization
+                    await new Promise(resolve => setTimeout(resolve, 10)); 
+                    
+                    // Update stats during the slow loop
+                    state.stats.cpm = Math.floor(Math.random() * 20) + 1; 
+                    state.stats.successRate = Math.round((state.stats.successfulChecks / state.stats.totalChecks) * 100);
+                    updateStats();
+                }
+            }
+
+            // If the loops complete without success
+            return { success: false, url, message: `All ${payloadArray.length} payloads failed on all ${vulnerablePaths.length} paths.` };
+        }
+
+
+        // Event Listeners (Navigation and Controls)
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const panel = this.getAttribute('data-panel');
+                
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                document.querySelectorAll('.panel.dashboard-panel, .panel.checker-panel').forEach(p => p.classList.remove('active'));
+                
+                const targetPanel = document.querySelector(`.panel.${panel}-panel`) || document.getElementById(`${panel}-panel`);
+                if (targetPanel) {
+                    targetPanel.classList.add('active');
+                } else if (panel === 'dashboard') {
+                    document.querySelector('.dashboard-panel').classList.add('active');
+                }
+                
+                addTerminalLine(`Switched to ${this.querySelector('span').textContent} module`, 'info');
+            });
+        });
+
+        // cPanel Checker Controls
+        document.getElementById('start-cpanel').addEventListener('click', () => {
+            const combos = document.getElementById('cpanel-combos').value;
+            if (!combos.trim()) { addTerminalLine('Please enter combo list', 'error'); return; }
+            runChecker('cpanel', combos);
+        });
+        document.getElementById('stop-cpanel').addEventListener('click', () => { stopChecker('cpanel'); });
+        document.getElementById('clear-cpanel').addEventListener('click', () => { clearResults('cpanel'); });
+
+        // FTP Checker Controls
+        document.getElementById('start-ftp').addEventListener('click', () => {
+            const combos = document.getElementById('ftp-combos').value;
+            const protocol = document.getElementById('protocol-select').value;
+            if (!combos.trim()) { addTerminalLine('Please enter combo list', 'error'); return; }
+            runChecker('ftp', combos, { protocol });
+        });
+        document.getElementById('stop-ftp').addEventListener('click', () => { stopChecker('ftp'); });
+        document.getElementById('clear-ftp').addEventListener('click', () => { clearResults('ftp'); });
+
+        // Reverse IP Checker Controls
+        document.getElementById('start-reverseip').addEventListener('click', () => {
+            const ips = document.getElementById('reverseip-ips').value;
+            if (!ips.trim()) { addTerminalLine('Please enter IP list', 'error'); return; }
+            runChecker('reverseip', ips);
+        });
+        document.getElementById('stop-reverseip').addEventListener('click', () => { stopChecker('reverseip'); });
+        document.getElementById('clear-reverseip').addEventListener('click', () => { clearResults('reverseip'); });
+        
+        // Scanner Checker Controls (URL Checker)
+        document.getElementById('start-scanner').addEventListener('click', () => {
+            const urls = document.getElementById('scanner-urls').value;
+            if (!urls.trim()) { addTerminalLine('Please enter URL list', 'error'); return; }
+            runChecker('scanner', urls);
+        });
+        document.getElementById('stop-scanner').addEventListener('click', () => { stopChecker('scanner'); });
+        document.getElementById('clear-scanner').addEventListener('click', () => { clearResults('scanner'); });
+        
+        // Webshell Uploader Controls
+        document.getElementById('start-webshell').addEventListener('click', () => {
+            const urls = document.getElementById('webshell-target-urls').value;
+            const payloadInput = document.getElementById('webshell-payload').value;
+            
+            if (!urls.trim()) { addTerminalLine('Please enter Target URL list', 'error'); return; }
+            if (!payloadInput.trim()) { addTerminalLine('Please enter Webshell Payload(s)', 'error'); return; }
+            
+            runChecker('webshell', urls, { payloads: payloadInput });
+        });
+        document.getElementById('stop-webshell').addEventListener('click', () => { stopChecker('webshell'); });
+        document.getElementById('clear-webshell').addEventListener('click', () => { clearResults('webshell'); });
+
+
+        // Terminal Clear Control
+        document.getElementById('clear-terminal').addEventListener('click', () => {
+            terminal.innerHTML = '';
+            addTerminalLine('Terminal cleared by user', 'info');
+        });
+
+        // Initialize stats
+        updateStats();
+        addTerminalLine('System fully initialized and ready', 'info');
+    </script>
+</body>
+</html>
